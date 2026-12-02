@@ -98,7 +98,10 @@ return {
 				{ "K",           "<cmd>lua vim.lsp.buf.hover()<CR>",            desc = "Hover" },
 				{ "[d",          "<cmd>lua vim.diagnostic.goto_next()<CR>",     desc = "Diagnostic next" },
 				{ "]d",          "<cmd>lua vim.diagnostic.goto_prev()<CR>",     desc = "Diagnostic prev" },
-				{ "<C-h>",       "<cmd>lua vim.lsp.buf.signature_help()<CR>",   desc = "Signature help shortcut", mode = "i" }
+				{ "<C-h>",       "<cmd>lua vim.lsp.buf.signature_help()<CR>",   desc = "Signature help shortcut", mode = "i" },
+
+				{ "<leader>vmd",  "<cmd>lua vim.diagnostic.enable(false)<CR>",  desc = "Disable diagnostic" },
+				{ "<leader>vme",  "<cmd>lua vim.diagnostic.enable(true)<CR>",   desc = "Enable diagnostic" },
 			},
 			{
 				{ "<leader>o",  group = "Obsidian" },
