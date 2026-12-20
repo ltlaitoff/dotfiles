@@ -87,7 +87,18 @@ return {
 			},
 			{
 				{ "<leader>v",   group = "Vim" },
-				{ "<leader>vf",  "<cmd>lua vim.lsp.buf.format()<CR>",           desc = "Format via LSP" },
+				{
+					"<leader>vf",
+					function()
+						local ft = vim.bo.filetype
+						if ft == "c" or ft == "cpp" then
+							vim.notify("Formatting is disabled for C/C++", vim.log.levels.INFO)
+							return
+						end
+						vim.lsp.buf.format()
+					end,
+					desc = "Format via LSP",
+				},
 				{ "<leader>vws", "<cmd>lua vim.lsp.buf.workspace_symbol()<CR>", desc = "Workspace symbol" },
 				{ "<leader>vd",  "<cmd>lua vim.diagnostic.open_float()<CR>",    desc = "Open float diagnostic" },
 				{ "<leader>vca", "<cmd>lua vim.lsp.buf.code_action()<CR>",      desc = "Code action" },

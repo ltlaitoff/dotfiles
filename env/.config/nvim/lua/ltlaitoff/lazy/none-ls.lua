@@ -14,6 +14,10 @@ return {
 						group = augroup,
 						buffer = bufnr,
 						callback = function()
+							local ft = vim.bo[bufnr].filetype
+							if ft == "c" or ft == "cpp" then
+								return
+							end
 							-- on 0.8, you should use vim.lsp.buf.format({ bufnr = bufnr }) instead
 							-- on later neovim version, you should use vim.lsp.buf.format({ async = false }) instead
 							-- vim.lsp.buf.formatting_sync()
@@ -24,6 +28,11 @@ return {
 
 					vim.keymap.set("n", "<Leader>f",
 						function()
+							local ft = vim.bo[bufnr].filetype
+							if ft == "c" or ft == "cpp" then
+								vim.notify("Formatting is disabled for C/C++", vim.log.levels.INFO)
+								return
+							end
 							vim.lsp.buf.format({ bufnr = bufnr })
 						end,
 						{ buffer = bufnr, desc = "[lsp] format" }
@@ -32,6 +41,11 @@ return {
 
 				if client.supports_method("textDocument/rangeFormatting") then
 					vim.keymap.set("x", "<Leader>f", function()
+						local ft = vim.bo[bufnr].filetype
+						if ft == "c" or ft == "cpp" then
+							vim.notify("Formatting is disabled for C/C++", vim.log.levels.INFO)
+							return
+						end
 						vim.lsp.buf.format({ bufnr = vim.api.nvim_get_current_buf() })
 					end, { buffer = bufnr, desc = "[lsp] format" })
 				end
