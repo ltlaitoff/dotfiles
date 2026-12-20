@@ -6,6 +6,7 @@ else
 	DIRECTORIES="
 	$HOME/personal
 	$HOME/personal/dotfiles/env/.config
+	$HOME/personal/kpi-master/1thSemester
 	$HOME/personal/kpi-master
 	$HOME/projects
 	"

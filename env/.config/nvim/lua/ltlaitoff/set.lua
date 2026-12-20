@@ -37,8 +37,10 @@ vim.opt.fileencoding = "utf-8"
 
 vim.opt.guifont = { "Hack Nerd Font:h14", "monospace", ":h14" }
 -- vim.opt.guifont = { "MonoLisa, monospace", ":h16" }
---
-vim.opt.conceallevel = 2
+
+-- Show all details
+vim.opt.conceallevel = 0
+-- vim.opt.conceallevel = 2
 
 -- UFO folding
 vim.opt.foldcolumn = "1" -- '0' is not bad

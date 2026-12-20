@@ -75,4 +75,4 @@ copy_file .zshrc $HOME
 
 execute hyprctl reload
 execute pkill waybar
-execute hyprctl dispatch exec waybar
+execute hyprctl dispatch 'hl.dsp.exec_cmd("waybar")'
