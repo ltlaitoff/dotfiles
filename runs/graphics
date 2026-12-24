@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+ARGS=(
+	# GLM analog for C
+	cglm
+)
+
+yay -S --noconfirm "${ARGS[@]}"
