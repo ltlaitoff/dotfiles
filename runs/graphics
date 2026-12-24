@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 
-ARGS=(
+PAC_ARGS=(
+	glfw
+)
+
+YAY_ARGS=(
 	# GLM analog for C
 	cglm
 )
 
-yay -S --noconfirm "${ARGS[@]}"
+sudo pacman -S --noconfirm "${PAC_ARGS[@]}"
+yay -S --noconfirm "${YAY_ARGS[@]}"
